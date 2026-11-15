@@ -4,6 +4,10 @@ Notebooks de **Python/Jupyter** de la materia **Redes Neuronales** (2026), cubri
 
 ---
 
+- [`consignas_tp2.pdf`](./consignas_tp2.pdf) — Consignas del Trabajo Práctico 2 (Clasificación de Fashion-MNIST)
+
+---
+
 ## 📓 Notebooks
 
 | Archivo | Tema | Librerías |
@@ -15,6 +19,7 @@ Notebooks de **Python/Jupyter** de la materia **Redes Neuronales** (2026), cubri
 | [`guia08_hodgkin_huxley.ipynb`](./guia08_hodgkin_huxley.ipynb) | Modelo de Hodgkin-Huxley | NumPy, Matplotlib |
 | [`guia09_perceptron.ipynb`](./guia09_perceptron.ipynb) | Perceptrón con PyTorch (OR, XOR) | PyTorch |
 | [`guia10_autoencoder.ipynb`](./guia10_autoencoder.ipynb) | Autoencoder con Fashion-MNIST | PyTorch, TorchVision |
+| [`guia11_clasificacion_fashion_mnist.ipynb`](./guia11_clasificacion_fashion_mnist.ipynb) | Clasificación supervisada de Fashion-MNIST (Base TP2) | PyTorch, TorchVision |
 
 ---
 
@@ -72,6 +77,16 @@ Red neuronal para compresión no supervisada de imágenes:
 - Entrenamiento con MSELoss y Adam
 - Visualización de reconstrucciones
 - Exploración del espacio latente con PCA/t-SNE
+
+### Guía 11 — Clasificación supervisada de Fashion-MNIST (Base del TP2)
+Red neuronal feedforward completamente conectada (MLP) para clasificación multiclase:
+- Arquitectura: 784 → 128 (ReLU + Dropout 0.2) → 64 (ReLU + Dropout 0.2) → 10 (logits)
+- Función de pérdida `CrossEntropyLoss` (LogSoftmax + NLLLoss numéricamente estable sin Softmax explícito)
+- Particiones metodológicas: 50.000 train, 10.000 validation y 10.000 test
+- Comparación sistemática de optimizadores: SGD (lr=0.01) vs. Adam (lr=0.001)
+- Análisis de robustez y variabilidad por semillas
+- Evaluación final sobre test, visualización de errores y matriz de confusión normalizada
+- Respuestas exhaustivas a las 16 preguntas conceptuales del trabajo
 
 ---
 

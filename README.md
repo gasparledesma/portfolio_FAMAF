@@ -43,7 +43,7 @@ Notebooks de **Python/Jupyter** cubriendo modelos computacionales de neurocienci
 - Integradores numéricos de ODEs (Euler, RK4)
 - Modelos de neurona: Integrate and Fire, Izhikevich, Hodgkin-Huxley
 - Sistemas caóticos: ecuaciones de Lorenz
-- Redes con PyTorch: Perceptrón, XOR, Autoencoder
+- Redes con PyTorch: Perceptrón, XOR, Autoencoder, Clasificación Fashion-MNIST (TP2)
 
 ---
 

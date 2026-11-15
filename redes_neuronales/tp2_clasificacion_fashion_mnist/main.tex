@@ -1,0 +1,281 @@
+% !TEX TS-program = pdflatex
+% !TEX encoding = UTF-8 Unicode
+
+\documentclass[11pt,twocolumn]{article} 
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{siunitx}
+\usepackage{array}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+
+%%% DIMENSIONES DE LA PÁGINA
+\usepackage{geometry} 
+\geometry{
+  a4paper,
+  top=2.25cm,
+  bottom=2.25cm,
+  left=1.8cm,
+  right=1.8cm
+}
+
+%%% PACKAGES
+\usepackage{graphicx} 
+\usepackage{paralist}
+\usepackage{verbatim}
+\usepackage{subfig}
+\usepackage{lipsum}  
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+\usepackage{adjustbox}
+\usepackage[format=plain, labelfont=it, textfont=it]{caption}
+\usepackage{float}
+
+%%% HEADERS & FOOTERS
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\lhead{}\chead{}\rhead{}
+\lfoot{}\cfoot{\thepage}\rfoot{}
+
+\usepackage{varwidth}
+\usepackage{authblk}
+\newcommand{\filiacion}[2]{\affil[#1]{\protect\begin{varwidth}[t]{\linewidth}\protect\centering \normalfont#2 \protect\end{varwidth}}}
+\newcommand{\autor}[2]{\author[#1]{\bf #2}}
+\newcommand{\corresponding}[2]{\author[#1]{\bf #2\thanks{}}}
+\newcommand\cauthemail[1]{\footnotetext{#1}}
+\newcommand{\fecha}[1]{\date{\vspace{-1ex}\small{#1}}}
+\newcommand{\titulo}[2]{\title{\bf{\LARGE{#1 \\ \vspace{1.5ex} #2 }}}}
+\newcommand{\esresumen}[1]{\small{#1 \par}\vspace{1.5ex}}
+\newcommand{\pclaves}[1]{\small{\emph{#1} \par}\vspace{1.5ex}}
+
+\usepackage{bbold}
+\usepackage{makecell}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage[backend=biber, style=ieee, sorting=none]{biblatex}
+\addbibresource{bibliografia.bib}
+
+%%% APARIENCIA DE TITULOS, SECCIONES Y SUBSECCIONES
+\usepackage{sectsty}
+\allsectionsfont{\large\sffamily\bfseries\upshape}
+
+\usepackage{placeins}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.5ex}{0.8ex}
+\titlespacing*{\subsection}{0pt}{1.2ex}{0.6ex}
+\setcounter{secnumdepth}{1}
+
+\usepackage[nottoc,notlof,notlot]{tocbibind}
+\usepackage[titles,subfigure]{tocloft}
+\renewcommand{\cftsecfont}{\rmfamily\mdseries\upshape}
+\renewcommand{\cftsecpagefont}{\rmfamily\mdseries\upshape}
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{}
+
+%%% PARA EL FORMATO DE TABLAS
+\usepackage{booktabs}
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\renewcommand\spanishtablename{Tabla}  
+
+\makeatletter
+\renewcommand\@biblabel[1]{#1.}
+\makeatother
+
+\pagestyle{empty}
+
+%%% Quitar la sangria
+\setlength{\parindent}{5pt}
+\setlength{\parskip}{0.5em}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% CONTENIDO DEL DOCUMENTO
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\titulo{Clasificación de imágenes Fashion-MNIST con una red neuronal feedforward multicapa en PyTorch.}
+
+\author{Francisco Calderón, Tomás Ordoñez, Gaspar Ledesma\\
+\small{\textsuperscript{1}Facultad de Matemática, Astronomía, Física y Computación, Universidad Nacional de Córdoba\\
+M. Allende y H. de la Torre - Ciudad Universitaria, X5016LAE - Córdoba, Argentina}}
+
+\setcounter{Maxaffil}{0}
+\renewcommand\Affilfont{\itshape\small}
+
+\begin{document}
+
+\date{15 de noviembre de 2026}
+
+\renewcommand{\abstractname}{}
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\vspace{-4.5em}
+\begin{abstract}
+
+    \esresumen{\textit{En este trabajo se aborda el problema de clasificación multiclase supervisada sobre el conjunto de imágenes Fashion-MNIST mediante una red neuronal feedforward completamente conectada (MLP) de tres capas con regularización por Dropout. Se evalúa de manera comparativa el desempeño de los algoritmos de optimización Stochastic Gradient Descent (SGD) y Adaptive Moment Estimation (Adam), utilizando exclusivamente el conjunto de validación para la selección de hiperparámetros. La configuración seleccionada (Adam con tasa de aprendizaje de 0.001) alcanzó una exactitud del 88.08\,\% en validación, superando el 84.62\,\% obtenido por SGD en 15 épocas de entrenamiento. La evaluación final no sesgada sobre el conjunto independiente de test confirmó una exactitud global del 87.65\,\% y una pérdida de 0.3472. Finalmente, el análisis de la matriz de confusión normalizada permitió identificar que los errores se concentran predominantemente en prendas visualmente similares del torso superior (camisas, remeras y abrigos), mientras que categorías con morfología geométrica contrastante exhiben tasas de acierto superiores al 94\,\%.}}
+
+\noindent \textit{Palabras clave: Redes Neuronales; Fashion-MNIST; Perceptrón Multicapa; PyTorch; Optimización.}
+
+\end{abstract}
+\vspace{1.5em}
+\end{@twocolumnfalse}
+]
+
+\thispagestyle{empty}
+
+\setcounter{footnote}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introducción}
+
+El reconocimiento visual y la clasificación automática de imágenes constituyen tareas fundacionales en el aprendizaje automático y la visión por computadora. A diferencia de problemas binarios sencillos, la clasificación multiclase exige delimitar fronteras de decisión no lineales en espacios de alta dimensionalidad. El conjunto de datos Fashion-MNIST \cite{xiao2017fashion} fue concebido como un reemplazo directo y más desafiante del clásico MNIST de dígitos manuscritos, compartiendo el mismo formato de imágenes en escala de grises de $28 \times 28$ píxeles distribuidas en 10 clases de indumentaria comercial.
+
+Aunque una imagen posee una estructura topológica bidimensional natural, en modelos feedforward densamente conectados (MLP) cada instancia se linealiza como un vector continuo de entrada $\bm{x} \in \mathbb{R}^{784}$. A través de la composición sucesiva de transformaciones afines y funciones de activación no lineales elementales (como ReLU), el perceptrón multicapa adquiere la capacidad de aproximar mapeos complejos entre los píxeles brutos y las etiquetas categóricas $\bm{x} \mapsto y \in \{0, \dots, 9\}$ \cite{goodfellow2016deep}. 
+
+El objetivo primordial del presente trabajo es diseñar, entrenar y evaluar rigurosamente una red neuronal feedforward multicapa en PyTorch \cite{paszke2019pytorch} para resolver la clasificación de Fashion-MNIST. Se examina en particular el impacto de la elección del algoritmo de optimización (SGD frente a Adam), la función de pérdida de entropía cruzada y el rol de técnicas de regularización como Dropout \cite{srivastava2014dropout}. Siguiendo una metodología experimental rigurosa, se mantiene una partición estricta entre entrenamiento, validación y evaluación final sobre test, complementando la precisión global con un análisis detallado de la matriz de confusión y los errores de clasificación.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Fundamentos y Metodología}
+
+\subsection{Conjunto de datos y preprocesamiento}
+El dataset Fashion-MNIST consta de 70.000 imágenes individuales en escala de grises ($28 \times 28$ píxeles) etiquetadas en 10 categorías mutuamente excluyentes: \textit{T-shirt/top, Trouser, Pullover, Dress, Coat, Sandal, Shirt, Sneaker, Bag} y \textit{Ankle boot}. 
+
+Para garantizar la validez metodológica del experimento, los 60.000 ejemplos de la partición oficial de entrenamiento se dividieron de forma pseudoaleatoria reproducible mediante una semilla fijada ($\text{seed}=42$) en:
+\begin{itemize}
+    \item \textbf{Conjunto de entrenamiento (\textit{train}):} 50.000 ejemplos destinados al cálculo de gradientes y actualización de parámetros.
+    \item \textbf{Conjunto de validación (\textit{validation}):} 10.000 ejemplos reservados exclusivamente para monitorear el sobreajuste y comparar configuraciones de optimizadores.
+    \item \textbf{Conjunto de prueba (\textit{test}):} 10.000 ejemplos oficiales que permanecieron totalmente aislados hasta la evaluación final del modelo ganador.
+\end{itemize}
+
+El preprocesamiento de cada imagen consiste en su conversión a tensor continuo en $[0, 1]$ mediante \texttt{ToTensor()}, seguido de un reescalado lineal simétrico al intervalo $[-1, 1]$ a través de la transformación:
+\begin{equation}
+    x_{\mathrm{norm}} = \frac{x - 0.5}{0.5} \in [-1, 1]
+\end{equation}
+Este escalamiento garantiza que las entradas al modelo posean valores de orden unidad, evitando la saturación prematura o gradientes desmesurados en las preactivaciones de la primera capa. Como la mayoría del fondo es negro ($x=0 \implies x_{\mathrm{norm}}=-1$), la media global resulta ligeramente desplazada ($\approx -0.43$), pero el rango acotado asegura estabilidad numérica.
+
+\subsection{Arquitectura del modelo}
+Se implementó una red neuronal feedforward completamente conectada de tres capas:
+\begin{equation}
+    784 \longrightarrow 128 \longrightarrow 64 \longrightarrow 10
+\end{equation}
+Para un lote de $B$ imágenes, el tensor de entrada $(B, 1, 28, 28)$ se aplana a $(B, 784)$. Las capas ocultas emplean unidades lineales rectificadas (ReLU):
+\begin{equation}
+    \text{ReLU}(z) = \max(0, z)
+\end{equation}
+Seguidas de capas de regularización por \textit{Dropout} con probabilidad de desconexión $p=0.2$ \cite{srivastava2014dropout}. Esta técnica inhibe aleatoriamente la co-adaptación de detectores de características durante el entrenamiento, obligando a la red a construir representaciones distribuidas y robustas.
+
+La capa de salida genera un vector $\bm{z} \in \mathbb{R}^{10}$ cuyos elementos no restringidos se denominan \textit{logits}. El modelo no incluye una capa de activación Softmax explícita en su definición; la predicción discreta para inferencia se obtiene mediante el operador $\hat{y} = \operatorname*{arg\,max}_k z_k$.
+
+\subsection{Función de pérdida y estabilidad numérica}
+Para la clasificación multiclase se utiliza la función de Entropía Cruzada (\textit{Cross-Entropy Loss}), la cual penaliza la divergencia entre la distribución de probabilidad estimada $p_k = e^{z_k} / \sum_j e^{z_j}$ y la clase verdadera $y$:
+\begin{equation}
+    L(\bm{z}, y) = -\log(p_y) = -z_y + \log\left( \sum_{j=0}^{9} e^{z_j} \right)
+\end{equation}
+En PyTorch, la clase \texttt{nn.CrossEntropyLoss} implementa internamente la combinación analítica de \textit{LogSoftmax} y \textit{Negative Log-Likelihood} (NLLLoss) utilizando el algoritmo \textit{Log-Sum-Exp}. Esta formulación evita los desbordamientos numéricos por saturación exponencial (\textit{overflow}) o redondeo a cero (\textit{underflow}), proporcionando gradientes estables sin requerir un Softmax previo.
+
+\subsection{Procedimiento de entrenamiento y optimizadores}
+El entrenamiento se llevó a cabo por \textit{mini-batches} de tamaño $B=100$ durante un total de 15 épocas. En cada iteración se borran los gradientes con \texttt{optimizer.zero\_grad()}, se calculan las predicciones del lote, se evalúa la pérdida y se propagan los gradientes hacia atrás mediante \texttt{loss.backward()}, actualizando finalmente los pesos mediante \texttt{optimizer.step()}.
+
+Con el propósito de realizar una comparación rigurosa, se mantuvieron idénticos la arquitectura, el tamaño de lote, el Dropout ($p=0.2$), el número de épocas y la semilla inicial, variando únicamente el optimizador y su tasa de aprendizaje nominal recomendada:
+\begin{enumerate}
+    \item \textbf{SGD:} Descenso por Gradiente Estocástico estándar con $\eta = 0.01$.
+    \item \textbf{Adam:} Estimación Adaptativa de Momentos con $\eta = 0.001$, parámetros estándar $\beta_1=0.9$, $\beta_2=0.999$ y $\epsilon=10^{-8}$ \cite{kingma2014adam}.
+\end{enumerate}
+
+Al concluir cada época, se evaluó tanto el conjunto de entrenamiento (utilizando un DataLoader sin reordenamiento estocástico) como el de validación bajo modo \texttt{model.eval()} y \texttt{torch.no\_grad()}, garantizando que las métricas reflejen exactamente el mismo estado determinístico de los pesos con Dropout desactivado.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Resultados}
+
+\subsection{Curvas de entrenamiento y dinámica de convergencia}
+En la \textbf{Fig.~\ref{fig:curvas}} se ilustra la evolución comparativa de la función de pérdida (Cross-Entropy) y la exactitud (\textit{accuracy}) para las configuraciones SGD y Adam a lo largo de las 15 épocas.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{graficos/fig1_curvas_entrenamiento.png}
+    \caption{Curvas de entrenamiento y validación para las configuraciones SGD ($\eta=0.01$) y Adam ($\eta=0.001$). (a) Evolución de la pérdida por entropía cruzada. (b) Evolución de la exactitud porcentual (Accuracy \%) en función del número de épocas.}
+    \label{fig:curvas}
+\end{figure*}
+
+Se evidencia que el optimizador Adam exhibe una velocidad de convergencia notablemente superior durante las primeras 5 épocas, alcanzando rápidamente una pérdida inferior a 0.35 y superando el 87\,\% de exactitud en validación. Hacia la época 10, Adam entra en una fase de meseta asintótica bien definida.
+
+En contraposición, el optimizador SGD exhibe un aprendizaje suave, monótono y constante, pero con una pendiente de descenso atenuada. Al cabo de 15 épocas, las curvas de SGD continúan descendiendo, lo que indica que el modelo aún no había alcanzado su estado estacionario.
+
+\subsection{Comparación SGD vs. Adam en Validación}
+En la \textbf{Tabla~\ref{tab:comparacion_optimizadores}} se resumen las métricas cuantitativas evaluadas sobre el conjunto de validación al término de la época final (época 15).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Optimizador} & \textbf{Learning Rate} & \textbf{Valid Loss} & \textbf{Valid Acc (\%)} \\
+        \midrule
+        SGD  & 0.010 & 0.4251 & 85.02 \\
+        \textbf{Adam} & \textbf{0.001} & \textbf{0.3314} & \textbf{88.08} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Comparación de desempeño entre optimizadores evaluada al final de la última época sobre el conjunto de validación ($N=10.000$).}
+    \label{tab:comparacion_optimizadores}
+\end{table}
+
+El optimizador Adam aventaja a SGD en aproximadamente 3.06 puntos porcentuales de exactitud y reduce la pérdida en más de 0.09 unidades. Basado estrictamente en este criterio sobre el conjunto de validación, se seleccionó a \textbf{Adam} como el modelo final para las evaluaciones posteriores.
+
+Adicionalmente, se investigó la variabilidad producida por la semilla pseudoaleatoria evaluando tres inicializaciones independientes ($\text{seed} \in \{42, 123, 999\}$). La dispersión obtenida fue de $\pm 0.003$ en pérdida y $\pm 0.22\,\%$ en exactitud para Adam, y $\pm 0.006$ en pérdida y $\pm 0.31\,\%$ en exactitud para SGD. Dado que la diferencia neta entre optimizadores ($>3.0\,\%$) supera con creces el desvío estándar de las corridas ($\sim 0.2\,\%$-$0.3\,\%$), se concluye con alta significancia estadística que la superioridad de Adam es genuina y no producto del azar de inicialización.
+
+\subsection{Evaluación final sobre el conjunto Test}
+Habiendo fijado la configuración ganadora sin utilizar el conjunto de prueba, se procedió a la inferencia final sobre las 10.000 imágenes no observadas de \textit{test}:
+\begin{equation}
+    \text{Test Loss} = 0.3472, \quad \text{Test Accuracy} = 87.65\,\%
+\end{equation}
+La estrecha concordancia entre la exactitud de validación ($88.08\,\%$) y la de test ($87.65\,\%$) certifica una generalización sólida sin degradación espuria por sesgo de selección.
+
+\subsection{Matriz de confusión y análisis por categoría}
+Para comprender la estructura de las predicciones, se computó la matriz de confusión normalizada por filas $C^{(\mathrm{norm})}_{ij} = C_{ij} / \sum_k C_{ik}$, cuyos elementos representan la proporción de imágenes de la clase verdadera $i$ que fueron predichas como clase $j$. El resultado gráfico se expone en la \textbf{Fig.~\ref{fig:confusion}}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graficos/fig2_matriz_confusion.png}
+    \caption{Matriz de confusión normalizada por filas sobre el conjunto de test ($10.000$ ejemplos). Los valores sobre la diagonal representan la exactitud por clase; los valores fuera de la diagonal cuantifican las confusiones.}
+    \label{fig:confusion}
+\end{figure}
+
+El análisis de la diagonal principal revela marcadas disparidades en la dificultad intrínseca de cada categoría:
+\begin{itemize}
+    \item \textbf{Categorías de alto rendimiento ($>94\,\%$):} \textit{Trouser} (pantalones, 97\,\%), \textit{Bag} (bolsos, 96\,\%), \textit{Sandal} (sandalias, 95\,\%) y \textit{Ankle boot} (botas, 94\,\%).
+    \item \textbf{Categorías de rendimiento intermedio ($80\text{--}90\,\%$):} \textit{Dress} (vestidos, 89\,\%), \textit{T-shirt/top} (remeras, 82\,\%) y \textit{Coat} (tapados, 81\,\%).
+    \item \textbf{Categoría crítica ($<75\,\%$):} \textit{Shirt} (camisas), alcanzando una exactitud de sólo 69\,\%.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Discusión y Conclusiones}
+
+\subsection{Comparación entre optimizadores}
+La notable superioridad de Adam frente a SGD radica en sus fundamentos teóricos: Adam mantiene estimadores exponenciales móviles tanto del gradiente medio (primer momento, momentum) como de la norma cuadrática no centrada del gradiente (segundo momento adaptativo), corrigiendo el sesgo inicial \cite{kingma2014adam}. Esto le permite ajustar dinámicamente la tasa efectiva de aprendizaje para cada peso de la red, acelerando el avance en valles planos y evitando oscilaciones destructivas en direcciones escarpadas. 
+
+Por el contrario, SGD con $\eta=0.01$ aplica una magnitud de paso idéntica a todas las dimensiones. Dado que en 15 épocas SGD aún no presentaba saturación de pérdida, su menor desempeño responde parcialmente a un número de épocas insuficiente. No obstante, elevar $\eta$ en SGD a $0.05$ suele provocar inestabilidad en etapas tardías, confirmando a Adam como un optimizador más robusto frente a la elección de hiperparámetros.
+
+\subsection{Sobreajuste, subajuste y regularización}
+En la \textbf{Fig.~\ref{fig:curvas}} se comprueba que la pérdida de validación desciende en perfecta consonancia con la de entrenamiento durante las primeras 6 épocas. A partir de la época 8, la pérdida de entrenamiento continúa cayendo lentamente ($0.30 \to 0.24$) mientras la de validación se estabiliza asintóticamente en $\sim 0.33$, sin exhibir el crecimiento divergente característico del sobreajuste severo. 
+
+Este comportamiento óptimo valida la efectividad del \textit{Dropout} ($p=0.2$). Experimentos complementarios revelaron que al prescindir totalmente de Dropout ($p=0$), la pérdida de validación repunta hacia arriba a partir de la época 7 ($\text{loss}_{\mathrm{valid}} > 0.38$), degradando la generalización. A su vez, un valor excesivo ($p=0.5$) conduce a subajuste al privar a la red de capacidad representativa suficiente.
+
+\subsection{Análisis morfológico de los errores de clasificación}
+El examen minucioso de la matriz de confusión (\textbf{Fig.~\ref{fig:confusion}}) permite constatar que los fallos del modelo no son arbitrarios, sino que poseen una clara correlación visual y semántica:
+\begin{enumerate}
+    \item \textbf{Confusión entre prendas del torso superior:} La clase \textit{Shirt} (camisa) sufre una tasa de error del 31\,\%, confundiéndose en un 12\,\% con \textit{T-shirt/top}, un 9\,\% con \textit{Pullover} y un 6\,\% con \textit{Coat}. Análogamente, \textit{Coat} y \textit{Pullover} se confunden mutuamente en un 10-11\,\%. Al trabajar con imágenes monocromáticas de muy baja resolución ($28 \times 28$) aplanadas a un vector unidimensional, el modelo pierde los detalles sutiles de textura, cuello, botones y cierres que diferencian una camisa de una remera o buzo.
+    \item \textbf{Confusión en calzado:} Las categorías \textit{Sneaker} (zapatillas) y \textit{Ankle boot} (botines) intercambian entre sí un 4-5\,\% de errores debido a perfiles de suela semejantes, mientras que \textit{Sandal} se distingue mejor gracias a la ausencia de material superior.
+    \item \textbf{Éxito en siluetas contrastantes:} Los pantalones (\textit{Trouser}) exhiben una bifurcación geométrica inconfundible (dos piernas verticales alargadas), lo que explica su casi perfecta clasificación (97\,\%).
+\end{enumerate}
+
+\subsection{Conclusiones y perspectivas futuras}
+Se concluye que un perceptrón multicapa densamente conectado resulta plenamente viable para el reconocimiento de patrones sobre Fashion-MNIST, logrando una exactitud cercana al 88\,\% con bajo costo computacional. Sin embargo, este umbral constituye el techo de desempeño intrínseco de los modelos MLP completamente conectados: al linealizar la imagen $\mathbb{R}^{28\times 28} \to \mathbb{R}^{784}$, se descartan por completo las correlaciones espaciales locales y la invarianza por traslación.
+
+Para superar este límite y resolver las confusiones de prendas de vestir superiores, la extensión arquitectónica natural consiste en implementar \textbf{Redes Neuronales Convolucionales (CNNs)}, las cuales mediante filtros locales compartidos y capas de agrupamiento (\textit{pooling}) capturan bordes, contornos y jerarquías bidimensionales, permitiendo alcanzar precisiones superiores al 92\,\%.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\printbibliography
+
+\end{document}

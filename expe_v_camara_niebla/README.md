@@ -15,6 +15,16 @@ El procesamiento sigue esta cadena por fotograma:
 
 Al final guarda el video anotado, un CSV con el registro temporal (`datos_conteo_6cat.csv`) y el gráfico de tasas en PNG y PDF. La última celda busca hasta 10 fotogramas con trazas alfa y guarda recortes del ROI.
 
+## Ejemplos de salida
+
+Capturas tomadas del video de laboratorio con el script auxiliar de la última celda:
+
+![Traza candidata a partícula alfa](./capturas/alfa_candidata_6.jpg)
+*Ejemplo de detección de una traza recta y gruesa candidata a partícula alfa.*
+
+![Detección de alfa y electrón ignorando gota central](./capturas/alfa_electron_1.jpg)
+*Detección simultánea de una traza candidata a alfa y un electrón; la gota de condensación redondeada del centro queda descartada por el filtro de relación de aspecto.*
+
 ## Limitaciones y qué queda por mejorar
 
 El método es sensible a los umbrales fijados a mano, a cambios de iluminación y a gotas de condensación parecidas a trazas. Cuando dos trayectorias se cruzan o una traza larga dura varios segundos, el conteo puede desviarse.

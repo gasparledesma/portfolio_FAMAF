@@ -1,0 +1,18 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Datasets descargables automáticamente
+redes_neuronales/tf_autoencoder_clasificador_convolucional/data/
+
+# Informe y archivos LaTeX/HTML del Trabajo Final de Redes Neuronales
+# (se mantienen localmente pero no se suben al repositorio público)
+redes_neuronales/tf_autoencoder_clasificador_convolucional/ledesma_gaspar_TF_RN_2026.pdf
+redes_neuronales/tf_autoencoder_clasificador_convolucional/main.tex
+redes_neuronales/tf_autoencoder_clasificador_convolucional/analesafa.cls
+redes_neuronales/tf_autoencoder_clasificador_convolucional/bibliografia.bib
+redes_neuronales/tf_autoencoder_clasificador_convolucional/report.html
+redes_neuronales/tf_autoencoder_clasificador_convolucional/compile_report_to_pdf.py
+redes_neuronales/tf_autoencoder_clasificador_convolucional/graficos/fig0_arquitectura_red.pdf
+redes_neuronales/tf_autoencoder_clasificador_convolucional/graficos/fig0_arquitectura_esteban.jpg

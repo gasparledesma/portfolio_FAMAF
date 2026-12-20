@@ -20,6 +20,7 @@ Notebooks de **Python/Jupyter** de la materia **Redes Neuronales** (2026), cubri
 | [`guia09_perceptron.ipynb`](./guia09_perceptron.ipynb) | Perceptrón con PyTorch (OR, XOR) | PyTorch |
 | [`guia10_autoencoder.ipynb`](./guia10_autoencoder.ipynb) | Autoencoder con Fashion-MNIST | PyTorch, TorchVision |
 | [`guia11_clasificacion_fashion_mnist.ipynb`](./guia11_clasificacion_fashion_mnist.ipynb) | Clasificación supervisada de Fashion-MNIST (Base TP2) | PyTorch, TorchVision |
+| [`guia12_autoencoder_convolucional.ipynb`](./guia12_autoencoder_convolucional.ipynb) | Autoencoder Convolucional con Fashion-MNIST (Base TPF) | PyTorch, TorchVision |
 
 ---
 
@@ -87,6 +88,23 @@ Red neuronal feedforward completamente conectada (MLP) para clasificación multi
 - Análisis de robustez y variabilidad por semillas
 - Evaluación final sobre test, visualización de errores y matriz de confusión normalizada
 - Respuestas exhaustivas a las 16 preguntas conceptuales del trabajo
+
+### Guía 12 — Autoencoder Convolucional con Fashion-MNIST (Base del TPF)
+Red neuronal convolucional profunda para compresión y reconstrucción no supervisada de imágenes:
+- Aritmética convolucional analítica (fórmulas espaciales de `Conv2d`, `MaxPool2d` y `ConvTranspose2d`)
+- Dataset personalizado `CustomDataset` donde entrada = salida deseada = imagen
+- Autoencoder con encoder convolucional (1→16), cuello de botella lineal ($2704 \to 128$) y decoder convolucional transpuesto (16→1)
+- Reconstrucción con activación final `Sigmoid` y función de costo `MSELoss`
+- Evaluación empírica de métricas 'during' vs 'after' y discusión conceptual
+- Exploración de variantes arquitectónicas: `AutoencoderSinLineal` vs. `AutoencoderProfundo` (stride 2)
+
+---
+
+## 🏆 Trabajo Final Integrador (2026)
+Ubicado en [`./tf_autoencoder_clasificador_convolucional`](./tf_autoencoder_clasificador_convolucional):
+- Autoencoder convolucional profundo (espacio latente `z = 128`, MSE en test = `0.00734`) y clasificador convolucional con pre-entrenamiento sobre Fashion-MNIST.
+- Comparación de cuatro esquemas en test: Fine-tuning pre-entrenado (**90,51 %**), Scratch (**90,16 %**), Pre-entrenado congelado (**83,94 %**) y Aleatorio congelado (**80,09 %**).
+- Incluye el notebook final, script de entrenamiento/evaluación (`train_and_evaluate.py`), resultados en JSON y figuras generadas en `graficos/`. *(El informe escrito entregado en la materia no se incluye en el repositorio público.)*
 
 ---
 

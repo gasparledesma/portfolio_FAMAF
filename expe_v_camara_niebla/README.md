@@ -1,37 +1,30 @@
-# Física Experimental V — Conteo de Partículas en Cámara de Niebla
+# Cámara de niebla — Física Experimental V
 
-Notebook de análisis de video desarrollado originalmente en **Google Colab** para la detección, clasificación y conteo automático de trazas de radiación en una cámara de niebla.
+Notebook en Python (`analisis_camara_niebla.ipynb`) para detectar, clasificar y contar trazas en videos de una cámara de niebla. Lo armé originalmente en Google Colab y lo limpié para que corra en local (Windows o Linux) sin depender de rutas de Drive.
 
-> **Nota:** El código en [`Camara_Niebla_Conteo.ipynb`](./Camara_Niebla_Conteo.ipynb) se publica **tal como fue creado originalmente**, sin modificaciones.
+## Qué hace
 
----
+El procesamiento sigue esta cadena por fotograma:
 
-## 🧩 Estructura del notebook
+1. Recorte de una región de interés (ROI) para dejar afuera reflejos de las paredes y la base.
+2. Escala de grises, ecualización adaptativa `CLAHE`, filtro `Top-Hat` y suavizado gaussiano.
+3. Sustracción de fondo con `MOG2` (con 5 segundos de precalentamiento antes de empezar a contar).
+4. Cada medio segundo (`round(fps / 2)`), umbralización binaria, apertura/cierre morfológico y ajuste de elipses sobre los contornos detectados.
+5. Clasificación por área, longitud, relación de aspecto (`eje_mayor / eje_menor`), solidez y defectos de convexidad en seis categorías: partícula alfa, muón/antimuón cósmico, transformación/dispersión, electrón relativista, electrón NR y fotoelectrón.
+6. Seguimiento espacial simple (`memoria_trazas`) para no contar dos veces la misma traza mientras persiste en pantalla.
 
-1. **Bloque 1 — Entorno y rutas:** montaje de Google Drive, carga del video y configuración de la salida.
-2. **Bloque 2 — Parámetros calibrados y ROI:** selección de ventana temporal, recorte de región de interés (ROI) en la zona oscura, sustractor de fondo `MOG2` y realce de contraste `CLAHE`.
-3. **Bloque 3 — Árbol de decisión geométrico:** operaciones morfológicas, detección de contornos, ajuste de elipses y clasificación según área, longitud, excentricidad y solidez en 6 categorías (muón/antimuón cósmico, electrón relativista, transformación/dispersión, electrón NR, fotoelectrón y partícula alfa).
-4. **Bloque 4 — Resultados y exportación:** resumen de conteos, gráficos y guardado de resultados en Drive.
-5. **Celda adicional — Captura de eventos alfa:** búsqueda y guardado de fotogramas con trazas alfa reales filtrando gotas de condensación.
+Al final guarda el video anotado, un CSV con el registro temporal (`datos_conteo_6cat.csv`) y el gráfico de tasas en PNG y PDF. La última celda busca hasta 10 fotogramas con trazas alfa y guarda recortes del ROI.
 
----
+## Limitaciones y qué queda por mejorar
 
-## ⚠️ Limitaciones conocidas
+El método es sensible a los umbrales fijados a mano, a cambios de iluminación y a gotas de condensación parecidas a trazas. Cuando dos trayectorias se cruzan o una traza larga dura varios segundos, el conteo puede desviarse.
 
-Al depender exclusivamente de filtros por fotograma y reglas geométricas fijas, el método presenta errores de conteo ante:
-- Gotas de condensación o reflejos con geometría similar a una traza.
-- Fragmentación o persistencia de una misma partícula en múltiples fotogramas.
-- Cruces o superposición de trazas.
+Para mejorarlo más adelante, la idea es combinar dos cosas:
+- Usar un clasificador convolucional entrenado con recortes etiquetados de trazas (en la misma línea que el trabajo final de Redes Neuronales con Fashion-MNIST) en lugar de depender solo de reglas geométricas.
+- Aplicar teoría de grafos para vincular detecciones en fotogramas sucesivos como nodos y reconstruir trazas completas antes de contarlas.
 
-## 🔮 Mejoras futuras propuestas
+## Uso
 
-- **Red neuronal convolucional (CNN):** reutilizar el esquema de clasificación de imágenes aplicado en el [Trabajo Final de Redes Neuronales](../redes_neuronales/tf_autoencoder_clasificador_convolucional/) (Fashion-MNIST) para clasificar recortes de trazas aprendiendo características visuales en lugar de depender solo de umbrales manuales.
-- **Teoría de grafos:** representar las detecciones en fotogramas sucesivos como vértices de un grafo y vincularlas mediante aristas según proximidad espacio-temporal y orientación, para reconstruir trayectorias completas y reducir el doble conteo.
+Configurar `VIDEO_PATH` en la primera celda (por defecto `data/video_lab.mp4`) y ejecutar el notebook. Los resultados se escriben en `resultados/`.
 
-## 🔧 Requisitos
-
-```bash
-pip install opencv-python numpy matplotlib pandas
-```
-
-El notebook está pensado para ejecutarse en **Google Colab** con el video almacenado en Google Drive.
+Dependencias: `opencv-python`, `numpy`, `pandas`, `matplotlib`.
